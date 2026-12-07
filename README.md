@@ -29,11 +29,19 @@ Save a plot (needs `pip install matplotlib`):
 python -m blandaltman examples/sample.csv method_a method_b --plot plot.png
 ```
 
+Express differences as a percentage of each pair's mean (useful when the
+disagreement grows with the size of the measurement):
+
+```bash
+python -m blandaltman examples/sample.csv method_a method_b --percent
+```
+
 ## How it works
 
 - Difference = method A − method B, for each pair
 - Bias = mean of the differences
 - Limits of agreement = bias ± 1.96 × SD of the differences
+- With `--percent`, each difference is 100 × (A − B) / mean(A, B)
 - Rows with a missing value in either column are skipped
 
 ## Tests
