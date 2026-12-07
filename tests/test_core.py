@@ -23,6 +23,16 @@ class TestBlandAltman(unittest.TestCase):
         self.assertAlmostEqual(r.lower_loa, r.bias - 1.96 * r.sd)
         self.assertIn(9, r.outside)
 
+    def test_percent_mode(self):
+        # each pair differs by 10% of its mean: 105 vs 95 -> mean 100, diff 10
+        r = bland_altman([105, 210], [95, 190], percent=True)
+        self.assertAlmostEqual(r.bias, 10)
+        self.assertAlmostEqual(r.sd, 0)
+
+    def test_percent_mode_zero_mean_raises(self):
+        with self.assertRaises(ValueError):
+            bland_altman([0, 1], [0, 1], percent=True)
+
     def test_length_mismatch_raises(self):
         with self.assertRaises(ValueError):
             bland_altman([1, 2], [1])
